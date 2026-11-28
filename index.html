@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2>🤖 AI Assistant</h2>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                + New Chat
+            </button>
+<button id="clear-chat-btn" class="clear-chat-btn">
+    🗑 Clear Chat
+</button>
+<button id="download-chat-btn" class="download-chat-btn">
+    📥 Download Chat
+</button>
+            <h3>Recent Chats</h3>
+
+            <div id="chat-history" class="chat-history">
+                <!-- Previous conversations appear here -->
+            </div>
+
+            <div class="sidebar-footer">
+                My AI Chatbot
+            </div>
+        </aside>
+
+        <div class="chat-container">
+
+            <header class="chat-header">
+                <h2>🤖 My AI Chatbot</h2>
+                <p>Your intelligent assistant</p>
+            </header>
+
+            <main id="chat-box" class="chat-box">
+                <div class="message bot-message">
+                    Hello! 👋 How can I help you today?
+                </div>
+            </main>
+
+            <div class="chat-input">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Type your message..."
+                >
+
+                <button id="send-btn">Send</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

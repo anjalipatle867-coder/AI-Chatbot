@@ -1,0 +1,90 @@
+node_modules/
+.env
+
+import express from "express";
+import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { GoogleGenAI } from "@google/genai";
+
+dotenv.config();
+
+const app = express();
+const PORT = 3000;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Check API key
+if (!process.env.GEMINI_API_KEY) {
+    console.error("Gemini API key is missing. Check your .env file.");
+    process.exit(1);
+}
+
+// Initialize Gemini
+const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY
+});
+
+// Middleware
+app.use(express.json());
+
+// Serve frontend files
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "style.css"));
+});
+
+app.get("/script.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "script.js"));
+});
+
+// Test route
+app.get("/api/health", (req, res) => {
+    res.json({ status: "AI Chatbot server is running!" });
+});
+
+// Gemini AI chat route
+app.post("/api/chat", async (req, res) => {
+
+    try {
+        const message = req.body.message;
+
+        if (!message || typeof message !== "string" || !message.trim()) {
+            return res.status(400).json({
+                error: "Please enter a valid message."
+            });
+        }
+
+        if (message.length > 10000) {
+            return res.status(400).json({
+                error: "Message is too long."
+            });
+        }
+
+        const response = await ai.models.generateContent({
+            model: "gemini-3.8-flash",
+            contents: message
+        });
+
+        res.json({
+            reply: response.text
+        });
+
+    } catch (error) {
+        console.error("Gemini API error:", error);
+
+        res.status(500).json({
+            error: "Sorry, something went wrong. Please try again."
+        });
+    }
+
+});
+
+// Start server
+app.listen(PORT, () => {
+    console.log(`AI Chatbot running at http://localhost:${PORT}`);
+});
