@@ -278,7 +278,7 @@ chatBox.appendChild(loadingMessage);
 chatBox.scrollTop = chatBox.scrollHeight;
 
     try {
-        const response = await fetch("/api/chat", {
+        const response = await fetch("https://ai-chatbot-wviz.onrender.com/api/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
